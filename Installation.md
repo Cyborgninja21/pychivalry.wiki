@@ -4,56 +4,113 @@ Complete guide to installing pychivalry, the CK3 Language Server.
 
 ---
 
-## Prerequisites
+## Quick Install Summary
 
-Before installing pychivalry, ensure you have:
+| Method | Command |
+|--------|---------|
+| **PyPI** | `pip install pychivalry` |
+| **Source** | `git clone ... && pip install -e .` |
+| **VS Code** | Install VSIX from [releases](https://github.com/Cyborgninja21/pychivalry/releases) |
 
-| Requirement | Version | Download Link |
-|-------------|---------|---------------|
-| **Python** | 3.9 or higher | [python.org/downloads](https://www.python.org/downloads/) |
-| **VS Code** | 1.75+ | [code.visualstudio.com](https://code.visualstudio.com/) |
-| **Node.js** | 18+ (for extension dev) | [nodejs.org](https://nodejs.org/) |
+---
 
-### Verify Prerequisites
+## Linux Installation
+
+### Step 1: Install Prerequisites
+
+#### Ubuntu/Debian
+
+```bash
+# Update package list
+sudo apt update
+
+# Install Python 3.9+ and pip
+sudo apt install python3 python3-pip python3-venv
+
+# Install VS Code (if not installed)
+sudo snap install code --classic
+
+# Install Node.js 18+ (only for extension development)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install nodejs
+
+# Install Git
+sudo apt install git
+```
+
+#### Fedora/RHEL
+
+```bash
+# Install Python 3.9+ and pip
+sudo dnf install python3 python3-pip
+
+# Install VS Code
+sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo sh -c 'echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" > /etc/yum.repos.d/vscode.repo'
+sudo dnf install code
+
+# Install Node.js 18+ (only for extension development)
+sudo dnf install nodejs
+
+# Install Git
+sudo dnf install git
+```
+
+#### Arch Linux
+
+```bash
+# Install Python and pip
+sudo pacman -S python python-pip
+
+# Install VS Code
+yay -S visual-studio-code-bin  # or code from AUR
+
+# Install Node.js (only for extension development)
+sudo pacman -S nodejs npm
+
+# Install Git
+sudo pacman -S git
+```
+
+#### Verify Prerequisites
 
 ```bash
 # Check Python version (must be 3.9+)
-python --version
+python3 --version
 
 # Check pip is available
-pip --version
+pip3 --version
+
+# Check VS Code
+code --version
 
 # Check Node.js (only needed for extension development)
 node --version
 npm --version
 ```
 
----
+### Step 2: Install pychivalry
 
-## Installation Options
-
-### Option 1: Install from PyPI (Recommended)
-
-The simplest way to install:
+#### Option A: Install from PyPI (Recommended)
 
 ```bash
-pip install pychivalry
+# Install the package
+pip3 install pychivalry
+
+# Verify installation
+python3 -c "import pychivalry; print('Success!')"
 ```
 
-With development dependencies:
-
-```bash
-pip install pychivalry[dev]
-```
-
-### Option 2: Install from Source
-
-For the latest features or contributing:
+#### Option B: Install from Source (Development)
 
 ```bash
 # Clone the repository
 git clone https://github.com/Cyborgninja21/pychivalry.git
 cd pychivalry
+
+# Create virtual environment (recommended)
+python3 -m venv .venv
+source .venv/bin/activate
 
 # Install in editable mode
 pip install -e .
@@ -62,114 +119,226 @@ pip install -e .
 pip install -e ".[dev]"
 ```
 
-### Option 3: Install VS Code Extension
+### Step 3: Install VS Code Extension
 
-#### From VSIX File (Pre-release)
-
-1. Download `ck3-language-support-1.0.0.vsix` from [releases](https://github.com/Cyborgninja21/pychivalry/releases)
-2. Open VS Code
-3. Press `Ctrl+Shift+P` → "Extensions: Install from VSIX"
-4. Select the downloaded `.vsix` file
-5. Reload VS Code when prompted
-
-#### From VS Code Marketplace (Coming Soon)
-
-1. Open VS Code
-2. Go to Extensions (`Ctrl+Shift+X`)
-3. Search for "Crusader Kings 3 Language Support"
-4. Click "Install"
-
-#### Build from Source
+#### Option A: From VSIX File
 
 ```bash
-# 1. Install the Python package first
-cd pychivalry
-pip install -e .
+# Download the latest release
+wget https://github.com/Cyborgninja21/pychivalry/releases/download/v1.0.0/ck3-language-support-1.0.0.vsix
 
-# 2. Build the VS Code extension
-cd vscode-extension
-npm install
-npm run compile
-
-# 3. Package it
-npm install -g @vscode/vsce
-vsce package
-
-# 4. Install the generated .vsix file
+# Install the extension
 code --install-extension ck3-language-support-1.0.0.vsix
 ```
 
----
+Or manually in VS Code:
+1. Press `Ctrl+Shift+P` → "Extensions: Install from VSIX"
+2. Select the downloaded `.vsix` file
+3. Reload VS Code when prompted
 
-## Using Virtual Environments (Recommended)
-
-For isolation, use a Python virtual environment:
+#### Option B: Build from Source
 
 ```bash
-# Create virtual environment
-cd pychivalry
-python -m venv .venv
+# Navigate to extension directory
+cd pychivalry/vscode-extension
 
-# Activate (Windows)
-.\.venv\Scripts\activate
+# Install dependencies
+npm install
 
-# Activate (Linux/macOS)
-source .venv/bin/activate
+# Compile TypeScript
+npm run compile
 
-# Install pychivalry
-pip install -e .
+# Package the extension
+npm install -g @vscode/vsce
+vsce package
+
+# Install the generated .vsix file
+code --install-extension ck3-language-support-1.0.0.vsix
 ```
 
-Then configure VS Code to use the virtual environment's Python:
+### Step 4: Configure VS Code (Linux)
+
+Create or edit `~/.config/Code/User/settings.json`:
 
 ```json
 {
-  "ck3LanguageServer.pythonPath": "${workspaceFolder}/.venv/Scripts/python.exe"
+  "ck3LanguageServer.enable": true,
+  "ck3LanguageServer.pythonPath": "python3",
+  "ck3LanguageServer.trace.server": "off",
+  "ck3LanguageServer.logLevel": "info"
 }
 ```
 
----
+If using a virtual environment:
 
-## Verification
-
-### Verify Python Package
-
-```bash
-# Check if the command is available
-pychivalry --help
-
-# Or test in Python
-python -c "import pychivalry; print('Success!')"
-
-# Check version
-pip show pychivalry
+```json
+{
+  "ck3LanguageServer.pythonPath": "/path/to/pychivalry/.venv/bin/python"
+}
 ```
 
-### Verify VS Code Extension
-
-1. Open VS Code
-2. Create a new file with `.txt` extension
-3. Type `namespace` - you should see auto-completion
-4. Check Output panel for "CK3 Language Server is active!"
-
-### Run Tests
+### Step 5: Verify Installation (Linux)
 
 ```bash
+# Test the Python package
+python3 -c "import pychivalry; print('pychivalry loaded successfully!')"
+
+# Check version
+pip3 show pychivalry
+
+# Test the server manually
+python3 -m pychivalry.server
+# Should show "Starting CK3 Language Server..."
+# Press Ctrl+C to stop
+
+# Run tests (if installed from source)
 cd pychivalry
 pytest tests/ -v
 ```
 
-All 1,142 tests should pass.
+In VS Code:
+1. Open a `.txt` file
+2. Type `namespace` — auto-completion should appear
+3. Check **View → Output** → "CK3 Language Server"
 
 ---
 
-## Configuration
+## Windows Installation
 
-See [[VSCode-Configuration]] for detailed settings.
+### Step 1: Install Prerequisites
 
-### Quick Settings
+#### Install Python 3.9+
 
-Add to your `settings.json`:
+1. Download Python from [python.org/downloads](https://www.python.org/downloads/)
+2. Run the installer
+3. **IMPORTANT:** Check ✅ "Add Python to PATH" at the bottom of the installer
+4. Click "Install Now"
+5. Verify installation:
+   ```powershell
+   python --version
+   pip --version
+   ```
+
+#### Install VS Code
+
+1. Download VS Code from [code.visualstudio.com](https://code.visualstudio.com/)
+2. Run the installer with default options
+3. Verify:
+   ```powershell
+   code --version
+   ```
+
+#### Install Git
+
+1. Download Git from [git-scm.com](https://git-scm.com/download/win)
+2. Run the installer (default options are fine)
+3. Verify:
+   ```powershell
+   git --version
+   ```
+
+#### Install Node.js (Extension Development Only)
+
+1. Download Node.js LTS from [nodejs.org](https://nodejs.org/)
+2. Run the installer
+3. Verify:
+   ```powershell
+   node --version
+   npm --version
+   ```
+
+#### Verify All Prerequisites
+
+```powershell
+# Run in PowerShell or Command Prompt
+python --version      # Should be 3.9+
+pip --version
+code --version
+git --version
+node --version        # Only needed for extension development
+npm --version         # Only needed for extension development
+```
+
+### Step 2: Install pychivalry
+
+#### Option A: Install from PyPI (Recommended)
+
+```powershell
+# Install the package
+pip install pychivalry
+
+# Verify installation
+python -c "import pychivalry; print('Success!')"
+```
+
+#### Option B: Install from Source (Development)
+
+```powershell
+# Clone the repository
+git clone https://github.com/Cyborgninja21/pychivalry.git
+cd pychivalry
+
+# Create virtual environment (recommended)
+python -m venv .venv
+
+# Activate virtual environment
+.\.venv\Scripts\Activate.ps1
+
+# If you get an execution policy error, run:
+# Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+
+# Install in editable mode
+pip install -e .
+
+# Or with development dependencies
+pip install -e ".[dev]"
+```
+
+### Step 3: Install VS Code Extension
+
+#### Option A: From VSIX File
+
+1. Download `ck3-language-support-1.0.0.vsix` from [releases](https://github.com/Cyborgninja21/pychivalry/releases)
+2. Open VS Code
+3. Press `Ctrl+Shift+P` → type "Extensions: Install from VSIX"
+4. Navigate to and select the downloaded `.vsix` file
+5. Click "Reload" when prompted
+
+Or via command line:
+```powershell
+# Download (using PowerShell)
+Invoke-WebRequest -Uri "https://github.com/Cyborgninja21/pychivalry/releases/download/v1.0.0/ck3-language-support-1.0.0.vsix" -OutFile "ck3-language-support-1.0.0.vsix"
+
+# Install
+code --install-extension ck3-language-support-1.0.0.vsix
+```
+
+#### Option B: Build from Source
+
+```powershell
+# Navigate to extension directory
+cd pychivalry\vscode-extension
+
+# Install dependencies
+npm install
+
+# Compile TypeScript
+npm run compile
+
+# Package the extension
+npm install -g @vscode/vsce
+vsce package
+
+# Install the generated .vsix file
+code --install-extension ck3-language-support-1.0.0.vsix
+```
+
+### Step 4: Configure VS Code (Windows)
+
+Open VS Code settings:
+1. Press `Ctrl+,` to open Settings
+2. Click the `{}` icon (top right) to open `settings.json`
+3. Add:
 
 ```json
 {
@@ -180,45 +349,153 @@ Add to your `settings.json`:
 }
 ```
 
+If using a virtual environment:
+
+```json
+{
+  "ck3LanguageServer.pythonPath": "C:\\path\\to\\pychivalry\\.venv\\Scripts\\python.exe"
+}
+```
+
+**Tip:** Use forward slashes `/` or double backslashes `\\` in paths.
+
+### Step 5: Verify Installation (Windows)
+
+```powershell
+# Test the Python package
+python -c "import pychivalry; print('pychivalry loaded successfully!')"
+
+# Check version
+pip show pychivalry
+
+# Test the server manually
+python -m pychivalry.server
+# Should show "Starting CK3 Language Server..."
+# Press Ctrl+C to stop
+
+# Run tests (if installed from source)
+cd pychivalry
+pytest tests/ -v
+```
+
+In VS Code:
+1. Open a `.txt` file
+2. Type `namespace` — auto-completion should appear
+3. Check **View → Output** → "CK3 Language Server"
+
 ---
 
 ## Troubleshooting
 
-### "Python not found" Error
+### Linux-Specific Issues
 
-The extension needs Python to run the language server:
+#### "python: command not found"
 
-1. Open Settings (`Ctrl+,`)
-2. Search for "ck3"
-3. Set **Ck3 Language Server: Python Path** to your Python executable:
-   - Windows: `C:\Users\YourName\AppData\Local\Programs\Python\Python311\python.exe`
-   - Or virtual env: `path\to\pychivalry\.venv\Scripts\python.exe`
-
-### "pychivalry module not installed" Error
-
-Python is found but the package isn't installed:
+On many Linux systems, use `python3` instead of `python`:
 
 ```bash
-# Use the same Python the extension is configured to use
+# Check if python3 exists
+which python3
+
+# Create alias (add to ~/.bashrc for persistence)
+alias python=python3
+alias pip=pip3
+```
+
+#### Permission Denied Installing Packages
+
+```bash
+# Option 1: Use --user flag
+pip3 install --user pychivalry
+
+# Option 2: Use virtual environment (recommended)
+python3 -m venv .venv
+source .venv/bin/activate
 pip install pychivalry
 ```
 
-### Language Server Not Starting
+#### VS Code Can't Find Python in Virtual Environment
+
+```bash
+# Get the full path
+which python  # while venv is activated
+
+# Use that path in settings.json
+```
+
+### Windows-Specific Issues
+
+#### "python is not recognized"
+
+Python wasn't added to PATH during installation:
+
+1. **Reinstall Python** and check ✅ "Add Python to PATH"
+2. **Or manually add to PATH:**
+   - Search "Environment Variables" in Start Menu
+   - Edit "Path" under User variables
+   - Add: `C:\Users\YourName\AppData\Local\Programs\Python\Python311\`
+   - Add: `C:\Users\YourName\AppData\Local\Programs\Python\Python311\Scripts\`
+   - Restart PowerShell/Command Prompt
+
+#### PowerShell Execution Policy Error
+
+```powershell
+# Allow scripts to run (for current user only)
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+#### "Access Denied" Installing Packages
+
+```powershell
+# Option 1: Use --user flag
+pip install --user pychivalry
+
+# Option 2: Run PowerShell as Administrator
+# Right-click PowerShell → "Run as administrator"
+```
+
+### Common Issues (All Platforms)
+
+#### "pychivalry module not installed" Error
+
+```bash
+# Linux
+pip3 install pychivalry
+
+# Windows
+pip install pychivalry
+
+# Check it's installed
+pip show pychivalry
+```
+
+#### Language Server Not Starting
 
 1. **Check Python is accessible:**
    ```bash
+   # Linux
+   python3 --version
+   
+   # Windows
    python --version
    ```
 
 2. **Verify pychivalry is installed:**
    ```bash
-   pip list | grep pychivalry
+   # Linux
+   pip3 list | grep pychivalry
+   
+   # Windows
+   pip list | findstr pychivalry
    ```
 
 3. **Test the server manually:**
    ```bash
+   # Linux
+   python3 -m pychivalry.server
+   
+   # Windows
    python -m pychivalry.server
-   # Should show "Starting CK3 Language Server..."
    ```
 
 4. **Check VS Code output:**
@@ -226,7 +503,7 @@ pip install pychivalry
    - Select **"CK3 Language Server"** from the dropdown
    - Look for error messages
 
-### Extension Not Activating
+#### Extension Not Activating
 
 1. **Verify file extension:** Only `.txt`, `.gui`, `.gfx`, and `.asset` files activate the server
 2. **Check the extension is compiled:**
@@ -237,22 +514,9 @@ pip install pychivalry
 3. **Trust the workspace:** VS Code must trust the workspace
 4. **Reload VS Code:** Press `Ctrl+Shift+P` → "Reload Window"
 
-### Import Errors
+#### Performance Issues
 
-```bash
-# Ensure package is installed
-pip list | grep pychivalry
-
-# If not installed
-pip install pychivalry
-
-# If in wrong Python environment
-which python  # or 'where python' on Windows
-```
-
-### Performance Issues
-
-For large files (>1000 lines):
+For large files (>1000 lines), add to `settings.json`:
 
 ```json
 {
@@ -272,10 +536,10 @@ If you encounter issues:
 4. **Report Bugs:** Open a new issue with the `bug` label
 
 Include:
-- Python version (`python --version`)
-- VS Code version (Help > About)
+- Python version (`python --version` or `python3 --version`)
+- VS Code version (Help → About)
 - pychivalry version (`pip show pychivalry`)
-- Operating system
+- Operating system and version
 - Relevant log output from VS Code Output panel
 
 ---
@@ -284,7 +548,7 @@ Include:
 
 Once installed:
 
-1. **Try Examples:** Open files in `examples/` folder
+1. **Try Examples:** Open files in the `examples/` folder
 2. **Configure VS Code:** See [[VSCode-Configuration]]
 3. **Learn Features:** See [[CK3-Language-Features]]
 4. **Start Modding:** Create your first CK3 event with auto-completion!
