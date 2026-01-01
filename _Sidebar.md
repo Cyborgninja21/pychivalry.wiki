@@ -2,13 +2,22 @@
 
 **[[Home]]**
 
-### Core Modules
-- [[Overview]]
-- [[Parser]]
+### Getting Started
+- [[Installation]]
+- [[Developer-Quick-Start]]
+- [[VSCode-Configuration]]
+
+### CK3 Language
+- [[CK3-Language-Features]]
 - [[Scopes]]
 - [[Lists]]
 - [[Script-Values]]
 - [[Variables]]
+
+### Core Modules
+- [[Overview]]
+- [[Parser]]
+- [[LSP-Feature-Matrix]]
 
 ### LSP Integration
 - [[LSP-Hover]]
