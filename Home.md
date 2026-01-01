@@ -12,9 +12,15 @@ pychivalry is a full-featured Language Server Protocol (LSP) implementation for 
 pip install pychivalry
 ```
 
+For detailed setup instructions, see the **[[Installation]]** guide.
+
 ### VS Code Extension
 
-Install the VS Code extension from the marketplace or see [Getting Started](https://github.com/Cyborgninja21/pychivalry#getting-started).
+Install the VS Code extension from the marketplace. For configuration options, see **[[VSCode-Configuration]]**.
+
+### For Developers
+
+Contributing to pychivalry? See the **[[Developer-Quick-Start]]** guide to get your development environment running in minutes.
 
 ---
 
