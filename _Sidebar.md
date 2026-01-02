@@ -13,6 +13,7 @@
 - [[Lists]]
 - [[Script-Values]]
 - [[Variables]]
+- [[Story-Cycles]]
 
 ### Core Modules
 - [[Overview]]
@@ -25,6 +26,7 @@
 - [[LSP-Completions]]
 - [[LSP-Diagnostics-Push]]
 - [[LSP-Diagnostics-Pull]]
+- [[LSP-Diagnostic-Codes]]
 - [[LSP-Navigation]]
 - [[LSP-Symbols]]
 - [[LSP-Rename]]
