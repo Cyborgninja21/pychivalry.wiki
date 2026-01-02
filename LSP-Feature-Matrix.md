@@ -13,6 +13,7 @@ pychivalry implements the Language Server Protocol for CK3 modding with:
 - **24 Document Features** - File-level operations
 - **11 Workspace Commands** - Extension commands
 - **35 Total Handlers** - Complete LSP coverage
+- **24 Story Cycle Diagnostics** - Story cycle validation
 
 ---
 
@@ -127,13 +128,14 @@ pychivalry implements the Language Server Protocol for CK3 modding with:
 
 ### Diagnostics
 
-**Three-Layer Validation:**
+**Four-Layer Validation:**
 
 | Layer | Checks | Severity |
 |-------|--------|----------|
 | **Syntax** | Bracket matching, structure | Error |
 | **Semantic** | Unknown effects/triggers, context violations | Error/Warning |
 | **Scope** | Invalid scope chains, undefined saved scopes | Warning |
+| **Story Cycles** | Timing, lifecycle hooks, effect groups (24 rules) | Error/Warning/Hint |
 
 ### Navigation (textDocument/definition)
 
