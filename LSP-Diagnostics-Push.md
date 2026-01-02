@@ -4,9 +4,23 @@
 
 ## Overview
 
-This implements the **publish model** of diagnostics.
+This implements the **publish model** of diagnostics in pychivalry.
 
 The original and most widely supported model of diagnostics in LSP, the publish model allows the server to update the client whenever it is ready. Unlike the pull-model, there is no way for the client to help the server prioritize which documents it should be computing the diagnostics for.
+
+**pychivalry implements 70+ diagnostic codes** across multiple validation categories. See [LSP Diagnostic Codes](LSP-Diagnostic-Codes.md) for complete reference.
+
+## Key Diagnostic Categories
+
+| Category | Code Range | Description |
+|----------|-----------|-------------|
+| **Syntax Checks** | CK3001-CK3002 | Bracket matching, structure |
+| **Semantic Checks** | CK3101-CK3103 | Unknown effects/triggers, context violations |
+| **Scope Checks** | CK3201-CK3203 | Invalid scope chains, undefined saved scopes |
+| **Style Checks** | CK33xx | Formatting, whitespace, conventions |
+| **Event Validation** | CK3420-CK3769 | Event structure, options, portraits (13 checks) |
+| **Scope Timing** | CK3550-CK3555 | "Golden Rule" validation (5 checks) |
+| **Story Cycles** | STORY-001 to STORY-045 | Story cycle validation (24 checks) |
 
 ## Complete Code Example
 
@@ -188,13 +202,52 @@ types.Diagnostic(
 
 ## Common Use Cases
 
-1. **Syntax errors** - Parse errors, invalid tokens
-2. **Type errors** - Type mismatches, undefined variables
-3. **Style warnings** - Formatting issues, naming conventions
-4. **Deprecation notices** - Use of deprecated APIs
-5. **Performance hints** - Inefficient patterns
+pychivalry validates CK3 scripts across multiple categories:
+
+1. **Syntax errors** - Parse errors, bracket matching (CK3001-CK3002)
+2. **Semantic errors** - Unknown effects/triggers, context violations (CK3101-CK3103)
+3. **Scope errors** - Invalid scope chains, undefined saved scopes (CK3201-CK3203)
+4. **Style warnings** - Formatting issues, naming conventions (CK33xx)
+5. **Event validation** - Structure, options, portraits, themes (CK3420-CK3769)
+6. **Scope timing** - "Golden Rule" violations (CK3550-CK3555)
+7. **Story cycles** - Timing, lifecycle, effect groups (STORY-001 to STORY-045)
+
+### Phase 1 Event Validation Examples
+
+Recent additions include 13 essential event validation checks:
+
+```ck3
+# CK3420: Invalid portrait position
+my_event.1 = {
+    center_portrait = root  # ERROR: Not a valid position
+}
+
+# CK3450: Option missing name
+my_event.2 = {
+    option = {
+        add_gold = 100  # ERROR: Missing 'name' field
+    }
+}
+
+# CK3762: Hidden event with options
+my_event.3 = {
+    hidden = yes
+    option = {  # WARNING: Options ignored in hidden events
+        name = my_event.3.a
+    }
+}
+
+# CK3766: Multiple after blocks
+my_event.4 = {
+    after = { add_gold = 100 }
+    after = { add_prestige = 100 }  # ERROR: Only first 'after' executes
+}
+```
 
 ## References
 
+- [LSP Diagnostic Codes](LSP-Diagnostic-Codes.md) - Complete diagnostic code reference
 - [LSP Specification - Publish Diagnostics](https://microsoft.github.io/language-server-protocol/specification.html#textDocument_publishDiagnostics)
 - [LSP Specification - Diagnostic](https://microsoft.github.io/language-server-protocol/specification.html#diagnostic)
+- [Story Cycles](Story-Cycles.md) - Story cycle validation
+- [CK3 Language Features](CK3-Language-Features.md) - Language overview

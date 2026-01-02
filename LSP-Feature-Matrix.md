@@ -13,7 +13,11 @@ pychivalry implements the Language Server Protocol for CK3 modding with:
 - **24 Document Features** - File-level operations
 - **11 Workspace Commands** - Extension commands
 - **35 Total Handlers** - Complete LSP coverage
-- **24 Story Cycle Diagnostics** - Story cycle validation
+- **70+ Diagnostic Codes** - Comprehensive validation
+  - **13 Event Validation Checks** (Phase 1 - Jan 2026)
+  - **24 Story Cycle Diagnostics** - Story cycle validation
+  - **10+ Style Checks** - Code formatting
+  - **5 Scope Timing Checks** - "Golden Rule" validation
 
 ---
 
@@ -126,16 +130,21 @@ pychivalry implements the Language Server Protocol for CK3 modding with:
 
 **Item Count:** 150+ completion items
 
-### Diagnostics
+### Diagnostics (70+ Codes)
 
-**Four-Layer Validation:**
+**Five-Layer Validation:**
 
-| Layer | Checks | Severity |
-|-------|--------|----------|
-| **Syntax** | Bracket matching, structure | Error |
-| **Semantic** | Unknown effects/triggers, context violations | Error/Warning |
-| **Scope** | Invalid scope chains, undefined saved scopes | Warning |
-| **Story Cycles** | Timing, lifecycle hooks, effect groups (24 rules) | Error/Warning/Hint |
+| Layer | Checks | Code Count | Severity |
+|-------|--------|------------|----------|
+| **Syntax** | Bracket matching, structure | 2 | Error |
+| **Semantic** | Unknown effects/triggers, context violations | 3 | Error/Warning |
+| **Scope** | Invalid scope chains, undefined saved scopes | 3 | Warning |
+| **Event Validation** | Structure, options, portraits, themes (Phase 1) | 13 | Error/Warning/Info |
+| **Scope Timing** | "Golden Rule" validation | 5 | Error/Warning |
+| **Story Cycles** | Timing, lifecycle hooks, effect groups | 24 | Error/Warning/Hint |
+| **Style** | Formatting, whitespace, conventions | 10+ | Warning/Hint |
+
+See [LSP Diagnostic Codes](LSP-Diagnostic-Codes.md) for complete reference.
 
 ### Navigation (textDocument/definition)
 
