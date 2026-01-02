@@ -8,7 +8,7 @@ Complete guide to installing pychivalry, the CK3 Language Server.
 
 | Method | Command |
 |--------|---------|
-| **PyPI** | `pip install pychivalry` |
+
 | **Source** | `git clone ... && pip install -e .` |
 | **VS Code** | Install VSIX from [releases](https://github.com/Cyborgninja21/pychivalry/releases) |
 
@@ -91,18 +91,6 @@ npm --version
 
 ### Step 2: Install pychivalry
 
-#### Option A: Install from PyPI (Recommended)
-
-```bash
-# Install the package
-pip3 install pychivalry
-
-# Verify installation
-python3 -c "import pychivalry; print('Success!')"
-```
-
-#### Option B: Install from Source (Development)
-
 ```bash
 # Clone the repository
 git clone https://github.com/Cyborgninja21/pychivalry.git
@@ -121,7 +109,29 @@ pip install -e ".[dev]"
 
 ### Step 3: Install VS Code Extension
 
-#### Option A: From VSIX File
+> **⚠️ Important:** You must complete **Step 2** first! The VS Code extension requires the `pychivalry` Python package to be installed (`pip install -e .`). Without it, you'll see the error: *"pychivalry language server not installed"*
+
+#### Option A: Build from Source (Development Mode)
+
+```bash
+# Navigate to extension directory
+cd pychivalry/vscode-extension
+
+# Install dependencies
+npm install
+```
+
+Then in VS Code:
+
+1. Open the `pychivalry` folder in VS Code
+2. Press `F5` or go to **Run → Start Debugging**
+3. Select **"Debug Extension (Watch Mode)"** from the dropdown
+4. VS Code will automatically compile the TypeScript and open a new Extension Host window
+5. Test the extension by opening a `.txt` file in the new window
+
+> **Tip:** The "Watch Mode" configuration automatically recompiles when you save changes to TypeScript files. Just reload the Extension Host window (`Ctrl+R`) to see your changes.
+
+#### Option B: From VSIX File
 
 ```bash
 # Download the latest release
@@ -135,26 +145,6 @@ Or manually in VS Code:
 1. Press `Ctrl+Shift+P` → "Extensions: Install from VSIX"
 2. Select the downloaded `.vsix` file
 3. Reload VS Code when prompted
-
-#### Option B: Build from Source
-
-```bash
-# Navigate to extension directory
-cd pychivalry/vscode-extension
-
-# Install dependencies
-npm install
-
-# Compile TypeScript
-npm run compile
-
-# Package the extension
-npm install -g @vscode/vsce
-vsce package
-
-# Install the generated .vsix file
-code --install-extension ck3-language-support-1.0.0.vsix
-```
 
 ### Step 4: Configure VS Code (Linux)
 
@@ -261,18 +251,6 @@ npm --version         # Only needed for extension development
 
 ### Step 2: Install pychivalry
 
-#### Option A: Install from PyPI (Recommended)
-
-```powershell
-# Install the package
-pip install pychivalry
-
-# Verify installation
-python -c "import pychivalry; print('Success!')"
-```
-
-#### Option B: Install from Source (Development)
-
 ```powershell
 # Clone the repository
 git clone https://github.com/Cyborgninja21/pychivalry.git
@@ -296,7 +274,29 @@ pip install -e ".[dev]"
 
 ### Step 3: Install VS Code Extension
 
-#### Option A: From VSIX File
+> **⚠️ Important:** You must complete **Step 2** first! The VS Code extension requires the `pychivalry` Python package to be installed (`pip install -e .`). Without it, you'll see the error: *"pychivalry language server not installed"*
+
+#### Option A: Build from Source (Development Mode)
+
+```powershell
+# Navigate to extension directory
+cd pychivalry\vscode-extension
+
+# Install dependencies
+npm install
+```
+
+Then in VS Code:
+
+1. Open the `pychivalry` folder in VS Code
+2. Press `F5` or go to **Run → Start Debugging**
+3. Select **"Debug Extension (Watch Mode)"** from the dropdown
+4. VS Code will automatically compile the TypeScript and open a new Extension Host window
+5. Test the extension by opening a `.txt` file in the new window
+
+> **Tip:** The "Watch Mode" configuration automatically recompiles when you save changes to TypeScript files. Just reload the Extension Host window (`Ctrl+R`) to see your changes.
+
+#### Option B: From VSIX File
 
 1. Download `ck3-language-support-1.0.0.vsix` from [releases](https://github.com/Cyborgninja21/pychivalry/releases)
 2. Open VS Code
@@ -310,26 +310,6 @@ Or via command line:
 Invoke-WebRequest -Uri "https://github.com/Cyborgninja21/pychivalry/releases/download/v1.0.0/ck3-language-support-1.0.0.vsix" -OutFile "ck3-language-support-1.0.0.vsix"
 
 # Install
-code --install-extension ck3-language-support-1.0.0.vsix
-```
-
-#### Option B: Build from Source
-
-```powershell
-# Navigate to extension directory
-cd pychivalry\vscode-extension
-
-# Install dependencies
-npm install
-
-# Compile TypeScript
-npm run compile
-
-# Package the extension
-npm install -g @vscode/vsce
-vsce package
-
-# Install the generated .vsix file
 code --install-extension ck3-language-support-1.0.0.vsix
 ```
 
@@ -458,12 +438,15 @@ pip install --user pychivalry
 
 #### "pychivalry module not installed" Error
 
-```bash
-# Linux
-pip3 install pychivalry
+Make sure you have cloned the repository and installed it:
 
-# Windows
-pip install pychivalry
+```bash
+# Clone if you haven't already
+git clone https://github.com/Cyborgninja21/pychivalry.git
+cd pychivalry
+
+# Install in editable mode
+pip install -e .
 
 # Check it's installed
 pip show pychivalry
