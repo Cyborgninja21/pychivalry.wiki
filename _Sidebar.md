@@ -19,6 +19,10 @@
 - [[Reference: release 2.3.0|Reference-Release-2-3-0]]
 - [[Reference: VS Code, Claude Code and the Model Context Protocol|Reference-Editors-And-Agents]]
 
+**The game's behaviour**
+
+- [[What the parser reads|What-The-Parser-Reads]]
+
 **Project**
 
 - [[pychivalry: test data|Test-Data]]
