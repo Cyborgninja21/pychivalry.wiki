@@ -1,62 +1,25 @@
-## Navigation
+**pychivalry**
 
-**[[Home]]**
+- [[pychivalry|Home]]
 
-### Getting Started
-- [[Installation]]
-- [[Developer-Quick-Start]]
-- [[VSCode-Configuration]]
+**User guide**
 
-### CK3 Language
-- [[CK3-Language-Features]]
-- [[Scopes]]
-- [[Lists]]
-- [[Script-Values]]
-- [[Variables]]
-- [[Story-Cycles]]
+- [[pychivalry: user guide|User-Guide]]
+- [[Installing pychivalry|Installing]]
+- [[Commands|Commands]]
+- [[Settings|Settings]]
 
-### Core Modules
-- [[Overview]]
-- [[Parser]]
-- [[LSP-Feature-Matrix]]
+**References**
 
-### LSP Integration
-- [[LSP-Hover]]
-- [[LSP-Code-Actions]]
-- [[LSP-Completions]]
-- [[LSP-Diagnostics-Push]]
-- [[LSP-Diagnostics-Pull]]
-- [[LSP-Diagnostic-Codes]]
-- [[LSP-Navigation]]
-- [[LSP-Symbols]]
-- [[LSP-Rename]]
-- [[LSP-Formatting]]
-- [[LSP-Code-Lens]]
-- [[LSP-Inlay-Hints]]
-- [[LSP-Semantic-Tokens]]
-- [[LSP-Document-Color]]
-- [[LSP-Document-Links]]
-- [[LSP-Threading]]
+- [[pychivalry: references|References]]
+- [[Reference: the game's own files|Reference-Game-Files]]
+- [[Reference: the spec package|Reference-Spec-Package]]
+- [[Reference: the pre-2.0 schema files and the wiki|Reference-Wiki-Era-Schemas]]
+- [[Reference: community tools|Reference-Community-Tools]]
+- [[Reference: release 2.3.0|Reference-Release-2-3-0]]
+- [[Reference: VS Code, Claude Code and the Model Context Protocol|Reference-Editors-And-Agents]]
 
-### Python API
-- [[API-Overview]]
-- [[API-Servers]]
-- [[API-Clients]]
-- [[API-Protocol]]
-- [[API-Types]]
-- [[API-Workspace]]
-- [[API-IO]]
-- [[API-URIs]]
-- [[API-Logging]]
-- [[API-Message-Handlers]]
-- [[API-Built-In-Features]]
-- [[Semantic-Tokens-Encoding]]
+**Project**
 
-### Testing
-- [[Testing-Guide]]
-- [[Test-Implementation-Notes]]
-
-### Resources
-- [GitHub](https://github.com/Cyborgninja21/pychivalry)
-- [Issues](https://github.com/Cyborgninja21/pychivalry/issues)
-- [Releases](https://github.com/Cyborgninja21/pychivalry/releases)
+- [[pychivalry: test data|Test-Data]]
+- [[pychivalry: decision log|Decision-Log]]

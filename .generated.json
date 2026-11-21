@@ -1,0 +1,20 @@
+{
+    "files": [
+        "Commands.md",
+        "Decision-Log.md",
+        "Home.md",
+        "Installing.md",
+        "Reference-Community-Tools.md",
+        "Reference-Editors-And-Agents.md",
+        "Reference-Game-Files.md",
+        "Reference-Release-2-3-0.md",
+        "Reference-Spec-Package.md",
+        "Reference-Wiki-Era-Schemas.md",
+        "References.md",
+        "Settings.md",
+        "Test-Data.md",
+        "User-Guide.md",
+        "_Footer.md",
+        "_Sidebar.md"
+    ]
+}
