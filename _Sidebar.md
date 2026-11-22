@@ -23,6 +23,7 @@
 
 - [[What the parser reads|What-The-Parser-Reads]]
 - [[The game's override rules|Override-Rules]]
+- [[The check inventory and its codes|Check-Inventory]]
 
 **Project**
 
