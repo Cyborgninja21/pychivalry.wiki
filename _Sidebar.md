@@ -10,6 +10,7 @@
 - [[Settings|Settings]]
 - [[The agent server|Agent-Server]]
 - [[Checks|Checks]]
+- [[Checking a preview by hand|By-Hand-Check]]
 
 **References**
 

@@ -19,8 +19,19 @@ did to a copy of a test mod. It gives Claude Code no credentials and removes any
 variable from the session's environment; each test session counts against that developer's own
 Claude plan, like any session they open themselves. Nothing of it runs on your machine.
 
-**It ships inside the extension, which is not built yet** (build step 7 registers it with VS
-Code and adds "Set up for Claude Code"). Until then it runs from a build of this repository.
+**It ships inside the extension.** Installed, the extension registers the server with VS Code's
+own AI (the Copilot harness), one server for each folder you open, bound to that folder as the
+mod and given the game folder `pychivalry.gamePath` names; VS Code's AI sees it with nothing more
+to do ("MCP: List Servers" lists `pychivalry`). For Claude Code, run "pychivalry: Set up for
+Claude Code" once in the mod's folder ([Commands](Commands)). Both start the same command line:
+VS Code's own executable, run as Node, on the server's copy in the extension's storage folder,
+whose path does not change when the extension updates:
+
+```text
+<VS Code> <storage>/agent-server/pychivalry-mcp.mjs --mod <mod folder> --spec <storage>/agent-server/spec [--vanilla <game folder>]
+```
+
+Outside the extension it runs from a build of this repository, as below.
 
 ## Starting it
 
@@ -36,7 +47,8 @@ node packages/mcp/dist/main.js [--mod <folder>] [--vanilla <game folder> | --no-
 | `--spec <file>` | Another spec package file, or its folder; by default the one pychivalry ships |
 
 Arguments it cannot use stop it before it starts, with the reason on standard error and exit
-code 2. For Claude Code, a project's `.mcp.json` can start it until the extension does:
+code 2. For Claude Code without the extension, a project's `.mcp.json` can start a build of the
+repository:
 
 ```json
 {
@@ -77,9 +89,28 @@ count from 1, as an editor shows them.
 Three more tools come with the steps that build them: `format` (step 8), `call_graph` (step 10)
 and `analyze_log` (step 11).
 
+**Tool names.** The names here, and in the server's own instructions, are the bare ones. A
+client may list them under a prefix of its own: Claude Code lists `check` as
+`mcp__pychivalry__check`. An agent calls each tool by the name its client lists.
+
 `check` is the one to start with. Its totals come first and count every finding of the path,
 whatever the filters keep, so the agent sees the whole picture before the list. Every check runs
 except `localization/unused-key`, which is off by default: `unused_keys` turns it on.
+
+A finding's `message` is the game's own, as the game writes it; its `data` names what it is
+about and, where pychivalry knows it, what is valid there:
+
+- `scope/wrong-scope-for-effect`, `scope/wrong-scope-for-trigger`: the keyword (`name`), the
+  scope it is in (`scope`), the scopes it takes (`expected`), and `links_from_scope`, the links
+  that lead from that scope to one of them (`capital_county`, `primary_title`, ...; chains of
+  two, `culture_head.primary_title`, where no one link does), at most 12, with
+  `links_from_scope_total` when there are more.
+- `scope/link-on-wrong-scope`: the link (`link`), the scope it was applied to, the scopes it
+  starts from (`expected`) and `links_from_scope` the same way.
+- `fields/missing-required-field` and `fields/wrong-kind-of-value`: the field, its measured
+  `value_type` and `values`, the values the base game writes in it (at most 20, the most written
+  first; `values_total` when there are more). They are measurements of the base game, not rules
+  of the game.
 
 ## Results stay small
 
@@ -144,7 +175,8 @@ An agent checks a mod with an unknown trigger, two findings at a time:
 ```
 
 `add_gold` is in the effects bucket, not the triggers one (`data.buckets`). The agent asks what
-the code means and what the game's evidence is:
+the code means and what the game's evidence is; each value of a message is a named slot
+(`<trigger>`):
 
 ```json
 { "name": "explain_code", "arguments": { "codes": ["names/unknown-trigger"] } }
@@ -158,8 +190,8 @@ the code means and what the game's evidence is:
             "family": "names",
             "severity": "error",
             "finds": "A key in a trigger block that is no trigger there.",
-            "evidence": { "kind": "catalogue", "id": "unknown_trigger_X", "text": "Unknown trigger '%s'" },
-            "message": "Unknown trigger '%s'",
+            "evidence": { "kind": "catalogue", "id": "unknown_trigger_X", "text": "Unknown trigger '<trigger>'" },
+            "message": "Unknown trigger '<trigger>'",
             "off_by_default": false
         }
     ],

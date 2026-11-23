@@ -6,20 +6,22 @@ pychivalry is a VS Code extension for Crusader Kings 3 modding. It tells a modde
 agent working on a mod, what the game itself would say about their script, and helps them write
 script the game accepts.
 
-**It is being rebuilt, and 1.0.0 is not released yet.** This guide grows with the build: each
-step that ships a feature writes its part here. What each page covers today is what has been
-decided and built, and nothing more.
+**It is being rebuilt, and 1.0.0 is not released yet.** A first preview, 0.1.0, installs from a
+`.vsix` file ([Installing](Installing)). This guide grows with the build: each step that ships a
+feature writes its part here. What each page covers today is what has been decided and built,
+and nothing more.
 
 | Page | What it covers |
 | --- | --- |
-| [Installing](Installing) | What to install, on which systems, and what to use until 1.0.0 is out |
-| [Commands](Commands) | The commands the extension adds, and the command line for building it from source |
+| [Installing](Installing) | Installing the preview from its `.vsix`, updating and removing it, what you need, and building it from source |
+| [Commands](Commands) | The command the extension adds, the editor features, the command line in VS Code's terminal, and the tasks for building it from source |
 | [Settings](Settings) | The settings, and how pychivalry finds the game |
 | [The agent server](Agent-Server) | How an AI agent uses pychivalry: starting the server, its tools, what it reads, and an example exchange |
 | [Checks](Checks) | Every code pychivalry reports: its severity, what it finds and the game's evidence for it |
+| [Checking a preview by hand](By-Hand-Check) | The check a person makes on Linux and on Windows before a preview or a release: the signed-in AI harnesses, Claude Code, an update, the terminal |
 
-Coming with the steps that build them: the editor features (steps 7, 8 and 12), and writing
-content with AI (step 9).
+Coming with the steps that build them: formatting and quick fixes (step 8), writing content
+with AI (step 9), and the editor's views (step 12).
 
 ## What pychivalry will and will not tell you
 
