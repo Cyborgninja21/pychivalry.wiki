@@ -8,6 +8,7 @@
 - [[Installing pychivalry|Installing]]
 - [[Commands|Commands]]
 - [[Settings|Settings]]
+- [[Checks|Checks]]
 
 **References**
 
