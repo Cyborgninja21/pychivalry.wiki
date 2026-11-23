@@ -1,5 +1,6 @@
 {
     "files": [
+        "Agent-Server.md",
         "Check-Inventory.md",
         "Checks.md",
         "Commands.md",

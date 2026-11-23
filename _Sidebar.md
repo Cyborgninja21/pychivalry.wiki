@@ -8,6 +8,7 @@
 - [[Installing pychivalry|Installing]]
 - [[Commands|Commands]]
 - [[Settings|Settings]]
+- [[The agent server|Agent-Server]]
 - [[Checks|Checks]]
 
 **References**
