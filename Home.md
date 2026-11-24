@@ -21,7 +21,7 @@ How far the rebuild has got is in the Progress table of the [build plan](https:/
 | --- | --- |
 | [User guide](User-Guide) | What pychivalry is for and what it will and will not tell you |
 | [Installing](Installing) | What to install, on which systems |
-| [Commands](Commands) | The extension's commands and the tasks for building from source |
+| [Commands](Commands) | The extension's commands, the skills it gives your AI, and the tasks for building from source |
 | [Settings](Settings) | Configuration, and how pychivalry finds the game |
 | [References](References) | Every source pychivalry draws on and how far each is trusted |
 | [Test data](Test-Data) | What the tests run on |

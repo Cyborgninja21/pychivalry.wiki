@@ -12,6 +12,7 @@
 - [[The agent server|Agent-Server]]
 - [[Checks|Checks]]
 - [[Checking a preview by hand|By-Hand-Check]]
+- [[Checking the skills by hand in VS Code's AI|AI-Checklist]]
 
 **References**
 
