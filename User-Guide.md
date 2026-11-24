@@ -21,6 +21,7 @@ and nothing more.
 | [Checks](Checks) | Every code pychivalry reports: its severity, what it finds, the game's evidence for it and its fix |
 | [Checking a preview by hand](By-Hand-Check) | The check a person makes on Linux and on Windows before a preview or a release: the signed-in AI harnesses, Claude Code, an update, the terminal |
 | [Checking the skills by hand](AI-Checklist) | The checklist a person runs in VS Code's own AI, which no script can drive: the same kinds of request the scored run makes, and what to look for in each |
+| [Grading results for the judge's calibration](https://github.com/Cyborgninja21/pychivalry/blob/main/docs/guide/judge-calibration.md) | How the owner grades results by hand, the ten hand-made ones now and real ones after a run that keeps them, and the one command that runs the judge over them |
 
 Writing content with AI is built in step 9: the skills ([Commands](Commands#the-skills));
 how well it does is measured by the scored authoring run, built and not yet run. Coming with the step
