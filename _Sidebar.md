@@ -8,6 +8,7 @@
 - [[Installing pychivalry|Installing]]
 - [[Commands|Commands]]
 - [[Settings|Settings]]
+- [[Formatting|Formatting]]
 - [[The agent server|Agent-Server]]
 - [[Checks|Checks]]
 - [[Checking a preview by hand|By-Hand-Check]]
@@ -26,6 +27,7 @@
 
 - [[What the parser reads|What-The-Parser-Reads]]
 - [[The game's override rules|Override-Rules]]
+- [[The formatting rules|Formatting-Rules]]
 - [[The check inventory and its codes|Check-Inventory]]
 
 **Project**
