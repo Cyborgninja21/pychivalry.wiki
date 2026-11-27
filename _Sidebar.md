@@ -29,6 +29,7 @@
 - [[What the parser reads|What-The-Parser-Reads]]
 - [[The game's override rules|Override-Rules]]
 - [[The formatting rules|Formatting-Rules]]
+- [[GUI file syntax|GUI-Syntax]]
 - [[The check inventory and its codes|Check-Inventory]]
 
 **Project**
