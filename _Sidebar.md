@@ -23,6 +23,7 @@
 - [[Reference: community tools|Reference-Community-Tools]]
 - [[Reference: release 2.3.0|Reference-Release-2-3-0]]
 - [[Reference: VS Code, Claude Code and the Model Context Protocol|Reference-Editors-And-Agents]]
+- [[Reference: the game's logs|Reference-Game-Logs]]
 
 **The game's behaviour**
 
@@ -30,6 +31,7 @@
 - [[The game's override rules|Override-Rules]]
 - [[The formatting rules|Formatting-Rules]]
 - [[GUI file syntax|GUI-Syntax]]
+- [[The game's log|Game-Log]]
 - [[The check inventory and its codes|Check-Inventory]]
 
 **Project**
