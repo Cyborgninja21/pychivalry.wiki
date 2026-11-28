@@ -25,7 +25,7 @@ it from what you ask, or you start one by name.
 | Skill | When the AI uses it |
 | --- | --- |
 | `pychivalry-explain-error` | You ask what an error, a warning or a code means, or why pychivalry reports something. It explains from the game's own evidence and documentation, and changes nothing |
-| `pychivalry-fix-error` | You ask to fix the errors and warnings of the mod or a file. It checks, looks up what is valid, edits, and checks again, at most five rounds, and formats what it changed; before it changes a scripted effect, a scripted trigger or an event, it asks the call graph what calls it, and it tells you what the change affects; it says what is left |
+| `pychivalry-fix-error` | You ask to fix the errors and warnings of the mod or a file. It checks, looks up what is valid, edits, and checks again, at most five rounds, and formats what it changed; before it changes a scripted effect, a scripted trigger or an event, it asks the call graph what calls it, and it tells you what the change affects; when you give it the game's error log (a file or the game's log folder), or tell it you have run the mod in the game, it also reads that log against the mod and fixes what the game reported about the files it fixes, and tells you which it fixed; it says what is left. Without a log it does not read one. The log is the game's last run: whether a fix holds in the game shows when you run it again |
 | `pychivalry-write-content` | You ask for new content: an event with its localization, a decision, a scripted effect or a scripted trigger. It looks every name up before writing it, writes the localization with the event, reads back from the call graph each event chain or call it wrote, runs the checker and repairs from what it finds, at most five rounds, formats what it wrote, and never says it is done while an error is left |
 
 - **VS Code's own AI** has them as soon as the extension is installed: they are listed in the
@@ -171,14 +171,15 @@ are](../game-log.md#where-the-logs-are)). It only reads the log. `--vanilla`, `-
 | Option | What it does |
 | --- | --- |
 | `--mod <mod>` | A mod folder, read over the base game, whose files the messages are tied to. Without it and without the base game, the lines are matched and nothing is tied |
-| `--prefix <pattern>` | What the game writes before each message on a line, as a regular expression matched at the line's start and taken off first. None is assumed: no real log has been read yet, and without it each message is found wherever it starts on its line |
-| `--location <pattern>` | How a message writes a place in a script file, as a regular expression naming `(?<file>...)` and optionally `(?<line>...)` and `(?<column>...)`. None is assumed: without it a message's file is found by its path, and its line only where the message itself says `line` |
+| `--prefix <pattern>` | What the game writes before each entry, as a regular expression matched at the line's start and taken off first. By default the game's own, as its real logs write it (`[16:33:51][E][pdx_persistent_reader.cpp:216]: `; [The line prefix](Game-Log#the-line-prefix)): a line that starts with it opens an entry, and the lines after it that do not are that entry's own |
+| `--location <pattern>` | How a message writes a place in a script file, as a regular expression naming `(?<file>...)` and optionally `(?<line>...)` and `(?<column>...)`. By default the game's own, `file: <path> line: <n>` ([How a place is written](Game-Log#how-a-place-is-written)) |
 | `--catalogue` | Read no log: what the matcher makes of the catalogue itself, the messages it matches and cannot, the ambiguous ones, and per family what their values can be tied to ([The matcher on the catalogue](Game-Log#the-matcher-on-the-catalogue)) |
 
 The text output gives the totals, then each message: its catalogue entry (or the entries that
 match its lines equally well), its family and the pychivalry codes whose evidence it is, its text
 with each value written `<value>`, and each of its lines with their values and places
-(`<layer> <file>:<line>:<column>`, or `(line not known)`); then the lines no message matches. With
+(`<layer> <file>:<line>:<column>`, or `(line not known)`), an entry's further lines under it, each
+after `| `; then the entries no message matches, as written. With
 `--json`, one object: the log read and the core's whole report. `log` exits `1` when a message is
 tied to the mod's files, `0` when none is.
 
